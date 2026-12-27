@@ -3,7 +3,8 @@
 (comment) @comment
 
 ; ─── Tags ─────────────────────────────────────────────────────────────────────
-; A tag is one opaque `name:value` node; tag_name only occurs in `tag` directives.
+; A tag is one `name:value` node, whose value may contain a bracketed_date
+; (highlighted as a date below); tag_name only occurs in `tag` directives.
 (tag) @property
 (tag_name) @property
 
