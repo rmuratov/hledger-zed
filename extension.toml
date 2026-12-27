@@ -8,4 +8,4 @@ repository = "https://github.com/rmuratov/hledger-zed"
 
 [grammars.hledger]
 repository = "https://github.com/rmuratov/tree-sitter-hledger"
-rev = "3dfbbe25fa5d4d87119572a25ef1500335a4ccfb"
+rev = "d7f5971fc6e81edecd8f2777130540b237462924"

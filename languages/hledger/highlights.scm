@@ -9,6 +9,9 @@
 
 ; ─── Dates ────────────────────────────────────────────────────────────────────
 (date) @number
+(bracketed_date) @number
+(time) @number
+(year) @number
 (secondary_date) @number
 
 ; ─── Transaction header ───────────────────────────────────────────────────────
@@ -40,6 +43,16 @@
 (multiplier) @operator
 (cost_operator) @operator
 (assertion_operator) @operator
+(amount_operator) @operator
+(amount_expression ["(" ")"] @punctuation.bracket)
+
+; Cost basis, e.g. {2026-01-15, "label", $50}
+(cost_basis ["{" "}" "{{" "}}"] @punctuation.bracket)
+(cost_basis "," @punctuation.delimiter)
+(lot_label) @string
+(lot_date ["[" "]"] @punctuation.bracket)
+(lot_note) @string
+(valuation) @string.special
 
 ; ─── Directives: keywords ─────────────────────────────────────────────────────
 ; Most directive keywords are unique strings that appear nowhere else in the
@@ -48,6 +61,8 @@
   "account"
   "alias"
   "end aliases"
+  "assert"
+  "skip"
   "commodity"
   "format"
   "decimal-mark"
@@ -55,8 +70,44 @@
   "payee"
   "tag"
   "P"
+  "D"
+  "Y"
+  "year"
+  "apply account"
+  "end apply account"
+  "apply year"
+  "end apply year"
+  "python"
   "~"
 ] @keyword
+
+(assert_quantifier) @keyword
+(subdirective_name) @keyword
+
+; Ledger directives which hledger ignores
+(directive_ignored
+  [
+    "A"
+    "C"
+    "N"
+    "apply fixed"
+    "apply tag"
+    "bucket"
+    "capture"
+    "check"
+    "define"
+    "end apply fixed"
+    "end apply tag"
+    "end tag"
+    "eval"
+    "expr"
+    "value"
+    "--"
+  ] @keyword)
+(argument) @string
+
+; Ledger-style directive prefix, e.g. !include
+(source_file ["!" "@"] @keyword)
 
 ; "=" is also used as the separator in secondary_date, so match it only in
 ; the auto-posting directive context to avoid coloring date separators as keywords.

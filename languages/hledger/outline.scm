@@ -58,3 +58,32 @@
 (directive_tag
   "tag" @context
   (tag_name) @name) @item
+
+; ─── assert ───────────────────────────────────────────────────────────────────
+; Show the whole rule: `assert none daily type:A balance:<0`
+(directive_assert
+  "assert" @context
+  (assert_quantifier) @name
+  .
+  (period_expression)? @name
+  .
+  (query)? @name) @item
+
+; ─── apply account / apply year ───────────────────────────────────────────────
+(directive_apply_account
+  "apply account" @context
+  (account) @name) @item
+
+(directive_apply_year
+  "apply year" @context
+  (year) @name) @item
+
+; ─── D (default commodity) ────────────────────────────────────────────────────
+(directive_default_commodity
+  "D" @context
+  (amount) @name) @item
+
+; ─── Y / year (default year) ──────────────────────────────────────────────────
+(directive_default_year
+  ["Y" "year"] @context
+  (year) @name) @item
